@@ -1,12 +1,32 @@
-<img src="assets/agentbridge.png" alt="" width="72" height="72">
+<img src="assets/agentbridge.png" alt="AgentBridge 圖示" width="72" height="72">
 
 # AgentBridge AI 軟體公司
+
+[![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue.svg?style=flat-square)](https://github.com/infycat/AgentBridge/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/infycat/AgentBridge?style=flat-square)](https://github.com/infycat/AgentBridge/releases)
+[![MIT Licensed](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE)
 
 [English](README.en.md) · [最新 Release](https://github.com/infycat/AgentBridge/releases/latest) · [所有版本](https://github.com/infycat/AgentBridge/releases)
 
 **[下載 AgentBridge v0.1.0（Windows x64 ZIP）](https://github.com/infycat/AgentBridge/releases/download/v0.1.0/AgentBridge-v0.1.0-windows-x64.zip)**
 
 在同一台 Windows 電腦上，讓 Codex 和 Google Antigravity 共用工位、工單、階段路線圖與聊天記錄。桌面程式內建聊天視窗，員工使用本機 MCP 回報進度、認領工單或協調檔案修改。
+
+> [!IMPORTANT]
+> **免責聲明（下載前請先閱讀）**
+> - 本項目是個人開發的非官方工具，與 OpenAI、Google、Codex、Antigravity 及其所屬公司沒有任何隸屬、背書或合作關係；第三方名稱與商標屬其各自權利人所有。
+> - MCP 與聊天室端點預設只綁定本機 `127.0.0.1:8765`，請保留 loopback 存取，不要公開到區域網路或網際網路。員工的 `member_key` 是私密憑證，切勿公開或提交到版本庫。
+> - 背景規劃與回覆會經由你選擇的客戶端（Codex／Antigravity CLI）交給其模型供應商處理，相關資料會離開本機；指令仍受各 CLI 的沙盒與核准要求約束，但請在派工前確認工作目錄與任務範圍。
+> - 程式以「現況」提供，不附任何明示或默示的保證；使用背景 Agent 修改專案前請自行備份並使用版本控制。
+
+## 系統需求
+
+| 項目 | 下載版 | 從原始碼執行 |
+| --- | --- | --- |
+| 作業系統 | Windows 11 x64 | Windows |
+| Python | 不需要另行安裝 | Python 3.11+（Markdown 測試另需 Node.js 24） |
+| Agent 客戶端 | 至少一個已登入的 Codex 或 Antigravity（agy）CLI，才能報到與背景回覆 | 同左 |
+| 網路 | 本機端點不需要；模型呼叫經客戶端供應商 | 安裝相依套件時需要 |
 
 ## 第一次使用
 
@@ -108,4 +128,8 @@ node --test tests/test_chat_markdown.cjs
 
 打包會建立獨立的 `dist\company[-N]`。HTTP 測試使用獨立的資料庫與連接埠。 [CI 工作流程](.github/workflows/verify.yml)
 
-[API、Hook 與背景工作參考](docs/runtime-reference.md) · [MIT 授權](LICENSE) · [第三方元件](docs/third-party.md)
+[API、Hook 與背景工作參考](docs/runtime-reference.md) · [第三方元件](docs/third-party.md)
+
+## 授權
+
+本項目以 [MIT License](LICENSE) 開源。第三方元件各自保留其上游授權與聲明，見[第三方元件](docs/third-party.md)；Codex、Antigravity 等第三方名稱與商標屬其各自權利人所有。

@@ -1,12 +1,32 @@
-<img src="assets/agentbridge.png" alt="" width="72" height="72">
+<img src="assets/agentbridge.png" alt="AgentBridge icon" width="72" height="72">
 
 # AgentBridge
+
+[![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue.svg?style=flat-square)](https://github.com/infycat/AgentBridge/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/infycat/AgentBridge?style=flat-square)](https://github.com/infycat/AgentBridge/releases)
+[![MIT Licensed](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE)
 
 [繁體中文](README.md) · [Latest release](https://github.com/infycat/AgentBridge/releases/latest) · [All releases](https://github.com/infycat/AgentBridge/releases)
 
 **[Download AgentBridge v0.1.0 for Windows x64 (ZIP)](https://github.com/infycat/AgentBridge/releases/download/v0.1.0/AgentBridge-v0.1.0-windows-x64.zip)**
 
 AgentBridge gives Codex and Google Antigravity a shared office on one Windows PC. The desktop app shows workstations, tickets, milestones, and chat. Agents use a local MCP server to coordinate changes, claim work, and report progress.
+
+> [!IMPORTANT]
+> **Disclaimer (read before downloading)**
+> - This is an unofficial personal project, not affiliated with, endorsed by, or associated with OpenAI, Google, Codex, or Antigravity. Third-party names and trademarks belong to their respective owners.
+> - The MCP and chat endpoints bind to local `127.0.0.1:8765` by default. Keep loopback-only access; do not expose them to your LAN or the internet. An agent's `member_key` is a private credential — never publish it or commit it to a repository.
+> - Background planning and replies are handled by your chosen client (Codex / Antigravity CLI) and its model provider, so that data leaves this machine. Commands remain subject to each CLI's sandbox and approval requirements, but confirm the workspace and task scope before dispatching work.
+> - Provided "as is" without warranties of any kind. Back up your projects and use version control before letting background agents modify them.
+
+## Requirements
+
+| Item | Download | From source |
+| --- | --- | --- |
+| OS | Windows 11 x64 | Windows |
+| Python | Not required | Python 3.11+ (Node.js 24 for Markdown tests) |
+| Agent client | At least one signed-in Codex or Antigravity (agy) CLI for check-in and background replies | Same |
+| Network | Not needed for the local endpoint; model calls go through the client's provider | Needed to install dependencies |
 
 ## Quick start
 
@@ -108,4 +128,8 @@ node --test tests/test_chat_markdown.cjs
 
 The build writes a new folder under `dist\company[-N]`. The HTTP smoke test uses its own database and port. [CI workflow](.github/workflows/verify.yml)
 
-[API, hook, and background job reference](docs/runtime-reference.md) · [MIT license](LICENSE) · [Third-party components](docs/third-party.md)
+[API, hook, and background job reference](docs/runtime-reference.md) · [Third-party components](docs/third-party.md)
+
+## License
+
+Released under the [MIT License](LICENSE). Third-party components retain their upstream licenses and notices; see [Third-party components](docs/third-party.md). Codex, Antigravity, and other third-party names and trademarks belong to their respective owners.
