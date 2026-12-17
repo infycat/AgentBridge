@@ -1,6 +1,4 @@
-<img src="assets/agentbridge.png" alt="AgentBridge 圖示" width="72" height="72">
-
-# AgentBridge AI 軟體公司
+# <img src="assets/agentbridge.png" width="72" height="72" alt=""> AgentBridge AI 軟體公司
 
 [![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue.svg?style=flat-square)](https://github.com/infycat/AgentBridge/releases/latest)
 [![Latest release](https://img.shields.io/github/v/release/infycat/AgentBridge?style=flat-square)](https://github.com/infycat/AgentBridge/releases)
